@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String?
+  email         String   @unique
+  password      String
+  role          Role     @default(USER)
+  avatar        String?  // profile picture URL
+  bio           String?  // short user intro
+  githubUrl     String?
+  linkedinUrl   String?
+  website       String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+model Project {
+  id           String       @id @default(cuid())
+  title        String
+  shortDesc    String       @db.VarChar(255)
+  fullDesc     String       // Markdown content
+  githubUrl    String?
+  liveUrl      String?
+  media        Media[]      // array of images/videos urls
+  techs        Skill[]      @relation("ProjectSkills", references: [id])
+  categories   Category[]   @relation("ProjectCategories")
+  tags         Tag[]        @relation("ProjectTags")
+  status       ProjectStatus @default(ACTIVE)
+  featured     Boolean      @default(false)
+  reviews      Review[]     // linked reviews
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model Media {
+  id        String      @id @default(cuid())
+  type      MediaType   // 'IMAGE' or 'VIDEO'
+  url       String
+  project   Project     @relation(fields: [projectId], references: [id])
+  projectId String
+  createdAt DateTime    @default(now())
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+model Skill {
+  id           String       @id @default(cuid())
+  name         String       @unique
+  image        String?      // icon/logo
+  dateLearned  DateTime?    // when you learned this skill
+  projects     Project[]    @relation("ProjectSkills")
+  categories   Category[]   @relation("SkillCategories")
+  tags         Tag[]        @relation("SkillTags")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Category {
+  id       String     @id @default(cuid())
+  name     String     @unique
+  projects Project[]  @relation("ProjectCategories")
+  skills   Skill[]    @relation("SkillCategories")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Tag {
+  id       String     @id @default(cuid())
+  name     String     @unique
+  projects Project[]  @relation("ProjectTags")
+  skills   Skill[]    @relation("SkillTags")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Review {
+  id          String    @id @default(cuid())
+  project     Project   @relation(fields: [projectId], references: [id])
+  projectId   String
+  name        String
+  email       String
+  avatar      String?   // optional avatar URL
+  rating      Int       @default(5) // 1-5 stars
+  comment     String
+  likes       Int       @default(0) // like/upvote counter
+  replies     Reply[]   // nested visitor replies
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Reply {
+  id        String    @id @default(cuid())
+  review    Review    @relation(fields: [reviewId], references: [id])
+  reviewId  String
+  name      String
+  email     String
+  avatar    String?   // optional avatar
+  comment   String
+  likes     Int       @default(0) // like/upvote counter
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+
+enum ProjectStatus {
+  ACTIVE
+  COMPLETED
+  PLANNED
+}
+
