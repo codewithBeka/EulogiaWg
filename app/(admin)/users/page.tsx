@@ -129,11 +129,21 @@ export default function UsersPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   const [editingUser, setEditingUser] = useState<User | null>(null)
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<{
+    name: string
+    email: string
+    password: string
+    role: "ADMIN" | "USER"
+    avatar: string
+    bio: string
+    githubUrl: string
+    linkedinUrl: string
+    website: string
+  }>({
     name: "",
     email: "",
     password: "",
-    role: "USER" as const,
+    role: "USER",
     avatar: "",
     bio: "",
     githubUrl: "",

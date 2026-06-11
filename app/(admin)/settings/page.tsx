@@ -45,11 +45,11 @@ export default function SettingsPage() {
     setTimeout(() => setSaved(false), 2000)
   }
 
-  const handleUpdate = (field, value) => {
+  const handleUpdate = (field: string, value: string | boolean | number) => {
     setSettings((prev) => ({ ...prev, [field]: value }))
   }
 
-  const handleThemeToggle = (isDarkMode) => {
+  const handleThemeToggle = (isDarkMode: boolean) => {
     setIsDark(isDarkMode)
     const html = document.documentElement
     if (isDarkMode) {

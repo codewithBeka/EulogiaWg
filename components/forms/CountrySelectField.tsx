@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
 import { useState } from 'react';
@@ -22,13 +21,13 @@ import { Check, ChevronsUpDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import countryList from 'react-select-country-list';
 
-type CountrySelectProps = {
-    name: string;
+interface CountrySelectProps<T extends Record<string, any>> {
+    name: keyof T;
     label: string;
-    control: Control<any>;
+    control: Control<T>;
     error?: FieldError;
     required?: boolean;
-};
+}
 
 const CountrySelect = ({
                            value,
@@ -115,20 +114,20 @@ const CountrySelect = ({
     );
 };
 
-export const CountrySelectField = ({
+export const CountrySelectField = <T extends Record<string, any>>({
                                        name,
                                        label,
                                        control,
                                        error,
                                        required = false,
-                                   }: CountrySelectProps) => {
+                                   }: CountrySelectProps<T>) => {
     return (
         <div className='space-y-2'>
-            <Label htmlFor={name} className='form-label'>
+            <Label htmlFor={String(name)} className='form-label'>
                 {label}
             </Label>
             <Controller
-                name={name}
+                name={name as any}
                 control={control}
                 rules={{
                     required: required ? `Please select ${label.toLowerCase()}` : false,

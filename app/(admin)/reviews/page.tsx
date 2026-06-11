@@ -94,15 +94,15 @@ const initialReviews: Review[] = [
 ]
 
 export default function ReviewsPage() {
-  const [reviews, setReviews] = useState(initialReviews)
+  const [reviews, setReviews] = useState<Review[]>(initialReviews)
   const [search, setSearch] = useState("")
   const [selectedRating, setSelectedRating] = useState("All")
   const [selectedStatus, setSelectedStatus] = useState("All")
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   const [editingReview, setEditingReview] = useState<Review | null>(null)
-  const [formData, setFormData] = useState({ status: "Approved" })
-  const [addFormData, setAddFormData] = useState({ name: "", email: "", rating: "5", comment: "", avatar: "" })
+  const [formData, setFormData] = useState<{ status: string }>({ status: "Approved" })
+  const [addFormData, setAddFormData] = useState<{ name: string; email: string; rating: string; comment: string; avatar: string }>({ name: "", email: "", rating: "5", comment: "", avatar: "" })
   const [avatarPreview, setAvatarPreview] = useState("")
   const fileInputRef = useRef<HTMLInputElement>(null)
 

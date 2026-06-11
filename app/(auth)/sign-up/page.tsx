@@ -8,6 +8,14 @@ import FooterLink from "@/components/forms/FooterLink";
 import {useRouter} from "next/navigation";
 import {toast} from "sonner";
 
+interface SignUpFormData {
+    fullName: string
+    email: string
+    password: string
+    country: string
+    phoneNumber: string
+}
+
 const SignUp = () => {
     const router = useRouter()
     const {
