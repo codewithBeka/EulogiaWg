@@ -1,5 +1,7 @@
 import { withAccelerate } from '@prisma/extension-accelerate';
-import { PrismaClient } from "@prisma/client";
+
+const { PrismaClient: _PrismaClient } = require('@prisma/client');
+const PrismaClient = _PrismaClient;
 
 
 const globalForPrisma = global as unknown as {

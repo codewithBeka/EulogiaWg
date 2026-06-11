@@ -267,17 +267,28 @@ function ChartTooltipContent({
 
 const ChartLegend = RechartsPrimitive.Legend
 
+interface ChartLegendContentProps extends Omit<React.ComponentProps<"div">, "payload" | "verticalAlign"> {
+  hideIcon?: boolean
+  payload?: Array<{
+    value?: string | number
+    type?: string
+    id?: string
+    dataKey?: string | number
+    color?: string
+    [key: string]: any
+  }>
+  verticalAlign?: "top" | "bottom"
+  nameKey?: string
+}
+
 function ChartLegendContent({
   className,
   hideIcon = false,
   payload,
   verticalAlign = "bottom",
   nameKey,
-}: React.ComponentProps<"div"> &
-  Pick<RechartsPrimitive.LegendProps, "payload" | "verticalAlign"> & {
-    hideIcon?: boolean
-    nameKey?: string
-  }) {
+  ...restProps
+}: ChartLegendContentProps) {
   const { config } = useChart()
 
   if (!payload?.length) {
@@ -286,6 +297,7 @@ function ChartLegendContent({
 
   return (
     <div
+      {...restProps}
       className={cn(
         "flex items-center justify-center gap-4",
         verticalAlign === "top" ? "pb-3" : "pt-3",
