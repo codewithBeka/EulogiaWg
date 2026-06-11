@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Github, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import { GitBranch, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -389,7 +389,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
                 onClick={() => window.open(project.github, "_blank")}
                 className="text-gray-400 hover:text-white"
               >
-                <Github className="w-4 h-4" />
+                <GitBranch className="w-4 h-4" />
               </Button>
             )}
             {project.live && (

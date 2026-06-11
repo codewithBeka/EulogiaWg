@@ -34,7 +34,19 @@ import {
 } from "recharts"
 import Image from "next/image"
 
-const initialReviews = [
+interface Review {
+  id: string
+  name: string
+  email: string
+  avatar: string
+  rating: number
+  comment: string
+  createdAt: string
+  updatedAt: string
+  status: string
+}
+
+const initialReviews: Review[] = [
   {
     id: "1",
     name: "John Doe",
@@ -88,19 +100,20 @@ export default function ReviewsPage() {
   const [selectedStatus, setSelectedStatus] = useState("All")
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
-  const [editingReview, setEditingReview] = useState(null)
+  const [editingReview, setEditingReview] = useState<Review | null>(null)
   const [formData, setFormData] = useState({ status: "Approved" })
   const [addFormData, setAddFormData] = useState({ name: "", email: "", rating: "5", comment: "", avatar: "" })
   const [avatarPreview, setAvatarPreview] = useState("")
-  const fileInputRef = useRef(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const handleAvatarChange = (e) => {
+  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (file) {
       const reader = new FileReader()
       reader.onloadend = () => {
-        setAvatarPreview(reader.result)
-        setAddFormData({ ...addFormData, avatar: reader.result })
+        const result = reader.result as string
+        setAvatarPreview(result)
+        setAddFormData({ ...addFormData, avatar: result })
       }
       reader.readAsDataURL(file)
     }
@@ -138,6 +151,7 @@ export default function ReviewsPage() {
   })
 
   const handleUpdateReview = () => {
+    if (!editingReview) return
     setReviews(
       reviews.map((r) =>
         r.id === editingReview.id
@@ -154,7 +168,7 @@ export default function ReviewsPage() {
     setReviews(reviews.filter((r) => r.id !== id))
   }
 
-  const handleEditReview = (review) => {
+  const handleEditReview = (review: Review) => {
     setEditingReview(review)
     setFormData({ status: review.status })
     setIsEditModalOpen(true)
